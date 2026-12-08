@@ -15,6 +15,13 @@
       "when": 1795594860035,
       "tag": "0001_create_testimonials",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796718561795,
+      "tag": "0002_lock_site_content_reads",
+      "breakpoints": true
     }
   ]
 }

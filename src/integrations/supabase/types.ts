@@ -21,6 +21,7 @@ export type Database = {
           id: number
           password_hash: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -45,6 +46,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
@@ -75,6 +77,7 @@ export type Database = {
           phone: string | null
           subject: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -104,6 +107,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
@@ -138,6 +142,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           attachment_name?: string | null
           attachment_url?: string | null
@@ -145,8 +150,8 @@ export type Database = {
           cover_image?: string | null
           created_at?: string
           description?: string | null
-          has_cover?: boolean | null
-          has_image?: boolean | null
+          has_cover?: never
+          has_image?: never
           id?: never
           image: string
           link?: string | null
@@ -160,8 +165,8 @@ export type Database = {
           cover_image?: string | null
           created_at?: string
           description?: string | null
-          has_cover?: boolean | null
-          has_image?: boolean | null
+          has_cover?: never
+          has_image?: never
           id?: never
           image?: string
           link?: string | null
@@ -188,6 +193,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           cover_image?: string | null
@@ -195,9 +201,9 @@ export type Database = {
           description?: string | null
           document?: string | null
           document_name?: string | null
-          has_cover?: boolean | null
-          has_document?: boolean | null
-          has_image?: boolean | null
+          has_cover?: never
+          has_document?: never
+          has_image?: never
           id?: never
           image?: string | null
           link?: string | null
@@ -212,9 +218,9 @@ export type Database = {
           description?: string | null
           document?: string | null
           document_name?: string | null
-          has_cover?: boolean | null
-          has_document?: boolean | null
-          has_image?: boolean | null
+          has_cover?: never
+          has_document?: never
+          has_image?: never
           id?: never
           image?: string | null
           link?: string | null
@@ -239,14 +245,15 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           attachment_name?: string | null
           attachment_url?: string | null
           cover_image?: string | null
           created_at?: string
           description: string
-          has_cover?: boolean | null
-          has_image?: boolean | null
+          has_cover?: never
+          has_image?: never
           id?: never
           image?: string | null
           long_description?: string | null
@@ -259,8 +266,8 @@ export type Database = {
           cover_image?: string | null
           created_at?: string
           description?: string
-          has_cover?: boolean | null
-          has_image?: boolean | null
+          has_cover?: never
+          has_image?: never
           id?: never
           image?: string | null
           long_description?: string | null
@@ -273,17 +280,18 @@ export type Database = {
         Row: {
           key: string
           updated_at: string
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
-          value: Json
+          value: NonNullable<Json>
         }
         Update: {
           key?: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -304,14 +312,15 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           attachment_name?: string | null
           attachment_url?: string | null
           cover_image?: string | null
           created_at?: string
           description: string
-          has_cover?: boolean | null
-          has_image?: boolean | null
+          has_cover?: never
+          has_image?: never
           id?: never
           image?: string | null
           long_description?: string | null
@@ -326,8 +335,8 @@ export type Database = {
           cover_image?: string | null
           created_at?: string
           description?: string
-          has_cover?: boolean | null
-          has_image?: boolean | null
+          has_cover?: never
+          has_image?: never
           id?: never
           image?: string | null
           long_description?: string | null
@@ -357,6 +366,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -390,6 +400,7 @@ export type Database = {
           updated_at: string
           video_url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: never
@@ -423,6 +434,7 @@ export type Database = {
           title: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: number | null
@@ -448,6 +460,7 @@ export type Database = {
           photo: string | null
           title: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: number | null
           name?: string | null
