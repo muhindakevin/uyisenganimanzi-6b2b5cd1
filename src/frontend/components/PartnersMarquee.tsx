@@ -29,42 +29,30 @@ const partners = [
 ];
 
 export function PartnersMarquee() {
-  const loop = [...partners, ...partners];
   return (
-    <section className="border-y border-border bg-card py-12">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <p className="text-center text-sm font-medium uppercase tracking-widest text-muted-foreground">
+    <section aria-labelledby="partners-heading" className="bg-card py-14 sm:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2 id="partners-heading" className="program-heading">
           Our Partners
-        </p>
-        <h2 className="mt-2 text-center text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-          Trusted by global &amp; local partners
         </h2>
-      </div>
-      <div className="group relative mt-8 overflow-hidden">
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-card to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-card to-transparent" />
-        <div className="flex w-max animate-[marquee_40s_linear_infinite] gap-10 group-hover:[animation-play-state:paused]">
-          {loop.map((p, i) => (
-            <div
-              key={`${p.name}-${i}`}
-              className="flex h-24 min-w-[200px] items-center justify-center rounded-xl border border-border bg-background px-6"
+        <ul className="mt-12 grid grid-cols-2 items-center gap-x-6 gap-y-8 sm:mt-16 sm:grid-cols-3 sm:gap-y-12 md:grid-cols-4 lg:grid-cols-7 lg:gap-x-8">
+          {partners.map((p) => (
+            <li
+              key={p.name}
+              className="flex h-28 min-w-0 items-center justify-center sm:h-32"
             >
               <img
                 src={p.src}
                 alt={p.name}
                 loading="lazy"
-                className="max-h-16 max-w-[160px] object-contain"
+                width={160}
+                height={112}
+                className="h-24 w-full max-w-40 object-contain sm:h-28"
               />
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
-      <style>{`
-        @keyframes marquee {
-          from { transform: translateX(0); }
-          to { transform: translateX(-50%); }
-        }
-      `}</style>
     </section>
   );
 }
