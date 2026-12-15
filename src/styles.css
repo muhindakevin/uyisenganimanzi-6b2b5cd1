@@ -65,6 +65,8 @@
   --color-primary-glow: var(--primary-glow);
   --color-brand-blue: var(--brand-blue);
   --color-brand-header: var(--brand-header);
+  --color-header-action: var(--header-action);
+  --color-header-action-foreground: var(--header-action-foreground);
   --color-brand-blue-light: var(--brand-blue-light);
   --color-brand-red: var(--brand-red);
   --color-hero-shade: var(--hero-shade);
@@ -83,6 +85,8 @@
   /* Brand palette: blue from the Forum & General Meeting 2026 artwork (#00549A), signal red, white */
   --brand-blue: oklch(0.444 0.133 252);
   --brand-header: oklch(0.36 0.14 252);
+  --header-action: oklch(0.30 0.10 252);
+  --header-action-foreground: oklch(0.99 0.005 250);
   --shadow-header: 0 8px 24px -12px oklch(0.28 0.11 252 / 0.5);
   --brand-blue-light: oklch(0.557 0.135 248);
   --brand-red: oklch(0.63 0.21 27);
@@ -215,3 +219,27 @@
 
 /* Consistent lettering throughout public pages and the admin dashboard. */
 :where(h1, h2, h3, h4, h5, h6, p, a, span, label) { letter-spacing: 0; }
+
+/* Reference-style program titles, shared by the homepage and program listing. */
+.program-heading {
+  position: relative;
+  padding-bottom: 1.25rem;
+  color: var(--brand-blue);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+}
+.program-heading::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 7rem;
+  height: 0.2rem;
+  border-radius: 100%;
+  background: var(--brand-blue-light);
+  transform: translateX(-50%) rotate(-6deg);
+}
+.dark .program-heading { color: var(--primary); }

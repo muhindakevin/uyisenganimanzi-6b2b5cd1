@@ -102,7 +102,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
               className="w-64 bg-card px-3 text-sm text-foreground outline-hidden placeholder:text-muted-foreground"
             />
           )}
-          <button type="submit" aria-label="Search" className="grid w-14 place-items-center bg-accent text-accent-foreground transition hover:brightness-110">
+          <button type="submit" aria-label="Search" className="grid w-14 place-items-center bg-header-action text-header-action-foreground transition hover:brightness-110">
             <Search className="size-5" strokeWidth={3} />
           </button>
         </form>
@@ -155,7 +155,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
           <Link to="/testimonials" className={linkBase} activeProps={{ className: linkActive }}>TESTIMONIALS</Link>
           <Link to="/contact" className={linkBase} activeProps={{ className: linkActive }}>UNM CLINIC</Link>
 
-          <Button asChild size="sm" className="ml-2 h-10 rounded-none bg-accent px-5 text-xs text-accent-foreground shadow-md hover:bg-accent/90 lg:text-sm">
+          <Button asChild size="sm" className="ml-2 h-10 rounded-none bg-header-action px-5 text-xs text-header-action-foreground shadow-md hover:bg-header-action/90 lg:text-sm">
             <Link to="/donate">Donate</Link>
           </Button>
         </nav>
@@ -180,7 +180,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
             <div className="space-y-2">
               <form role="search" onSubmit={(event) => { event.preventDefault(); const q = query.trim(); if (!q) return; setOpen(false); setQuery(""); void navigate({ to: "/search", search: { q } }); }} className="flex overflow-hidden rounded-xl bg-card">
                 <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search the website…" aria-label="Search the website" className="min-w-0 flex-1 bg-card px-3 py-3 text-sm text-foreground outline-hidden placeholder:text-muted-foreground" />
-                <button type="submit" aria-label="Search" className="grid w-12 place-items-center bg-accent text-accent-foreground"><Search className="size-5" /></button>
+                <button type="submit" aria-label="Search" className="grid w-12 place-items-center bg-header-action text-header-action-foreground"><Search className="size-5" /></button>
               </form>
               <button
                 type="button"
@@ -236,7 +236,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
                 </div>
               </div>
 
-              <Button asChild size="sm" variant="secondary" className="w-full mt-2">
+              <Button asChild size="sm" className="w-full mt-2 bg-header-action text-header-action-foreground hover:bg-header-action/90">
                 <Link to="/donate" onClick={() => setOpen(false)}>Donate</Link>
               </Button>
             </div>

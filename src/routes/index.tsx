@@ -145,12 +145,7 @@ function Index() {
       ) : null}
 
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-        <div className="max-w-2xl">
-          <p className="text-sm font-medium uppercase tracking-wider text-primary">Our Programs</p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            Care, education and opportunity, delivered with dignity.
-          </h2>
-        </div>
+        <h2 className="program-heading">Our Programs</h2>
 
         {programs.length === 0 ? (
           <p className="mt-10 text-muted-foreground">Programs will appear here once the admin adds them.</p>
