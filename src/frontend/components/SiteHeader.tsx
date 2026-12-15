@@ -36,8 +36,18 @@ const socialLinks = [
   { href: "https://wa.me/250788729994", label: "WhatsApp", Icon: WhatsAppIcon },
 ] as const;
 
-export function SiteHeader() {
+export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const clear = overlay && !scrolled;
+
+  useEffect(() => {
+    if (!overlay) return;
+    const update = () => setScrolled(window.scrollY > 48);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, [overlay]);
   const [aboutOpen, setAboutOpen] = useState(false);
   const [pressRoomOpen, setPressRoomOpen] = useState(false);
   const [programsOpen, setProgramsOpen] = useState(false);
@@ -72,7 +82,7 @@ export function SiteHeader() {
   }, []);
   return (
     <>
-    <div className="hidden bg-brand-header md:block">
+    <div className={`relative z-40 hidden md:block ${overlay ? "bg-transparent" : "bg-brand-header"}`}>
       <div className="mx-auto flex h-12 max-w-6xl items-center justify-end gap-2.5 px-4 sm:px-6">
         {socialLinks.map(({ href, label, Icon }) => (
           <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="grid size-9 place-items-center rounded-full bg-primary-foreground/20 text-primary-foreground transition-colors hover:bg-primary-foreground hover:text-primary">
@@ -98,7 +108,7 @@ export function SiteHeader() {
         </form>
       </div>
     </div>
-    <header className="group/bar sticky top-0 z-50 border-b border-primary-foreground/10 bg-gradient-to-r from-brand-header via-primary to-primary-glow shadow-[var(--shadow-header)] transition-colors md:hover:bg-card md:hover:bg-none">
+    <header data-clear={clear ? "true" : undefined} className={`group/bar sticky top-0 z-50 border-b border-primary-foreground/10 bg-gradient-to-r from-brand-header via-primary to-primary-glow shadow-[var(--shadow-header)] transition-colors md:hover:bg-card md:hover:bg-none ${clear ? "md:border-transparent md:bg-transparent md:bg-none md:shadow-none" : ""}`}>
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 md:h-20">
         <Link to="/" aria-label="Uyisenga Ni Imanzi homepage" onClick={() => { setOpen(false); window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior }); }} className="flex min-w-0 items-center gap-2 font-semibold tracking-tight text-primary-foreground sm:gap-3">
           <img src={logo} alt="Uyisenga Ni Imanzi logo" className="h-14 w-auto shrink-0 rounded-md bg-card p-1 sm:h-[60px]" />

@@ -94,11 +94,11 @@ function Index() {
   }, [stories.length]);
 
   return (
-    <SiteLayout>
+    <SiteLayout overlayHeader={stories.length > 0}>
       <h1 className="sr-only">Uyisenga Ni Imanzi — Hope, Healing, and Opportunity in Rwanda</h1>
 
       {stories.length > 0 && (
-        <section className="relative h-[calc(100vh-4rem)] min-h-[520px] w-full overflow-hidden bg-primary text-primary-foreground">
+        <section className="relative h-[calc(100vh-4rem)] min-h-[520px] w-full overflow-hidden bg-primary text-primary-foreground md:-mt-[calc(8rem+1px)] md:h-screen">
           {stories.map((s, i) => s.image ? (
             <img
               key={s.id}
@@ -109,6 +109,7 @@ function Index() {
             />
           ) : null)}
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-hero-shade/80 via-hero-shade/45 to-hero-shade/10" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 hidden h-48 bg-linear-to-b from-hero-shade/70 to-transparent md:block" />
           <div className="relative z-20 mx-auto flex h-full max-w-6xl flex-col justify-end px-4 pb-16 md:px-20 sm:px-6">
             <Link to="/press-room/news/$id" params={{ id: newsSlug(stories[active]) }} className="block max-w-2xl border-l-4 border-accent pl-4 hover:underline">
               <span className="text-xs uppercase tracking-widest text-primary-foreground/70">Latest news</span>

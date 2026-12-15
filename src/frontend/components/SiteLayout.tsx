@@ -5,10 +5,10 @@ import { WhatsAppIcon } from "./WhatsAppIcon";
 
 const WHATSAPP_LINK = "https://wa.me/250788729994";
 
-export function SiteLayout({ children }: { children: ReactNode }) {
+export function SiteLayout({ children, overlayHeader = false }: { children: ReactNode; overlayHeader?: boolean }) {
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <SiteHeader />
+      <SiteHeader overlay={overlayHeader} />
       <main className="flex-1">{children}</main>
       <SiteFooter />
       <a
