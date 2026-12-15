@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-route
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { getNewsStory } from "@/lib/news.functions";
 import { newsId, newsSlug } from "@/lib/news-links";
+import { parseStoryBody } from "@/lib/story-body";
 import { ArrowLeft, Download } from "lucide-react";
 import { SiteLayout } from "@/frontend/components/SiteLayout";
 import { Button } from "@/frontend/components/ui/button";
@@ -63,26 +64,21 @@ function formatDate(iso?: string | null) {
 }
 
 function renderStoryBody(text: string, title: string) {
-  return text
-    .split(/\n{2,}/)
-    .map((block) => block.trim())
-    .filter(Boolean)
-    .map((block, index) => {
-      const imageMatch = block.match(/^!\[([^\]]*)\]\((data:image\/[^)]+|https?:\/\/[^)]+)\)$/);
-      if (imageMatch) {
-        return (
-          <figure key={`${index}-${imageMatch[2].slice(0, 24)}`} className="overflow-hidden rounded-2xl border border-border bg-muted shadow-[var(--shadow-card)]">
-            <img src={imageMatch[2]} alt={imageMatch[1] || title} loading="lazy" className="h-auto w-full object-contain" />
-          </figure>
-        );
-      }
-
+  return parseStoryBody(text).map((block, index) => {
+    if (block.type === "image") {
       return (
-        <p key={`${index}-${block.slice(0, 24)}`} className="whitespace-pre-line">
-          {block}
-        </p>
+        <figure key={`image-${index}`} className="overflow-hidden rounded-2xl border border-border bg-muted shadow-[var(--shadow-card)]">
+          <img src={block.src} alt={block.alt || title} loading="lazy" className="h-auto w-full object-contain" />
+        </figure>
       );
-    });
+    }
+
+    return (
+      <p key={`paragraph-${index}`} className="whitespace-pre-line">
+        {block.text}
+      </p>
+    );
+  });
 }
 
 function NewsDetail() {

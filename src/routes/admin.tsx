@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import type React from "react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Edit, Plus, RefreshCw, Save, Trash2 } from "lucide-react";
+import { StoryBodyEditor } from "@/frontend/components/StoryBodyEditor";
 import { Button } from "@/frontend/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/frontend/components/ui/card";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/frontend/components/ui/dialog";
@@ -1196,7 +1197,7 @@ function PressRoomManager({
               New Item
             </Button>
           </DialogTrigger>
-          <DialogContent className="flex max-h-[90vh] flex-col gap-0 p-0 sm:max-w-lg">
+          <DialogContent className="flex max-h-[90vh] flex-col gap-0 p-0 sm:max-w-2xl">
             <DialogTitle className="border-b px-6 py-4">{editing ? "Edit Press Item" : "Add Press Item"}</DialogTitle>
             <div className="flex-1 overflow-y-auto px-6 py-4">
               <PressRoomForm
@@ -1251,7 +1252,6 @@ function PressRoomForm({
 }) {
   const empty: PressRoomItem = { id: 0, title: "", summary: "", description: "", category: "News", image: "", document: "", document_name: "", link: "" };
   const [form, setForm] = useState<PressRoomItem>(item || empty);
-  const bodyRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     setForm(item || empty);
@@ -1262,25 +1262,6 @@ function PressRoomForm({
     const file = event.target.files?.[0];
     if (!file) return;
     setForm({ ...form, image: await readImageAsDataUrl(file) });
-  }
-
-  async function handleInlineImageChange(event: React.ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0];
-    if (!file) return;
-
-    const current = form.description || "";
-    const start = bodyRef.current?.selectionStart ?? current.length;
-    const end = bodyRef.current?.selectionEnd ?? start;
-    const image = await readImageAsDataUrl(file);
-    const marker = `\n\n![Story photo](${image})\n\n`;
-    const next = `${current.slice(0, start)}${marker}${current.slice(end)}`;
-    setForm({ ...form, description: next });
-    event.target.value = "";
-
-    window.requestAnimationFrame(() => {
-      bodyRef.current?.focus();
-      bodyRef.current?.setSelectionRange(start + marker.length, start + marker.length);
-    });
   }
 
   async function handleDocumentChange(event: React.ChangeEvent<HTMLInputElement>) {
@@ -1318,25 +1299,11 @@ function PressRoomForm({
         {form.image ? <img src={form.image} alt="Press preview" className="mt-3 h-28 w-full rounded-md object-cover" /> : null}
       </div>
 
-      <div>
-        <Label htmlFor="story-body">Full story body</Label>
-        <Textarea
-          ref={bodyRef}
-          id="story-body"
-          rows={10}
-          value={form.description || ""}
-          onChange={(event) => setForm({ ...form, description: event.target.value })}
-          className="min-h-56"
-        />
-      </div>
-
-      <div>
-        <Label htmlFor="story-inline-image">Insert photo inside story body</Label>
-        <Input id="story-inline-image" type="file" accept="image/*" onChange={handleInlineImageChange} />
-        <p className="mt-1 text-xs text-muted-foreground">
-          Place the cursor in the story body, then choose a photo. It will be inserted there without replacing the cover photo.
-        </p>
-      </div>
+      <StoryBodyEditor
+        value={form.description || ""}
+        onChange={(description) => setForm({ ...form, description })}
+        onImageFile={readImageAsDataUrl}
+      />
 
       {isPublication ? (
         <div>
