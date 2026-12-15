@@ -1,6 +1,7 @@
-import { Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { ChevronDown, Facebook, Instagram, Linkedin, Menu, Search, Twitter, X } from "lucide-react";
+import { WhatsAppIcon } from "@/frontend/components/WhatsAppIcon";
 import { Button } from "@/frontend/components/ui/button";
 import logo from "@/frontend/assets/logo.png";
 
@@ -24,8 +25,16 @@ const nav = [
   { to: "/contact", label: "UNM CLINIC" },
 ] as const;
 
-const linkBase = "rounded-md px-2 py-1.5 text-xs font-medium text-primary-foreground/85 transition-colors hover:bg-primary-foreground/10 hover:text-primary-foreground";
-const linkActive = "rounded-md px-2 py-1.5 text-xs font-semibold text-primary-foreground bg-primary-foreground/15";
+const linkBase = "rounded-md px-2 py-2 text-xs text-primary-foreground transition-colors md:group-hover/bar:text-primary md:hover:text-accent! lg:px-3 lg:text-sm";
+const linkActive = `${linkBase} underline decoration-accent decoration-2 underline-offset-8`;
+
+const socialLinks = [
+  { href: "https://www.facebook.com/uyisenganimanzi", label: "Facebook", Icon: Facebook },
+  { href: "https://x.com/UyisenganImanzi", label: "X", Icon: Twitter },
+  { href: "https://www.instagram.com/uyisenganimanzi_/", label: "Instagram", Icon: Instagram },
+  { href: "https://www.linkedin.com/in/uyisenga-ni-imanzi-b8820a97/", label: "LinkedIn", Icon: Linkedin },
+  { href: "https://wa.me/250788729994", label: "WhatsApp", Icon: WhatsAppIcon },
+] as const;
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -33,6 +42,25 @@ export function SiteHeader() {
   const [pressRoomOpen, setPressRoomOpen] = useState(false);
   const [programsOpen, setProgramsOpen] = useState(false);
   const [programs, setPrograms] = useState<{ id: number; title: string }[]>([]);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const searchInput = useRef<HTMLInputElement>(null);
+  const navigate = useNavigate();
+
+  const submitSearch = (event: FormEvent) => {
+    event.preventDefault();
+    const q = query.trim();
+    if (!searchOpen) {
+      setSearchOpen(true);
+      requestAnimationFrame(() => searchInput.current?.focus());
+      return;
+    }
+    if (!q) { setSearchOpen(false); return; }
+    setSearchOpen(false);
+    setOpen(false);
+    setQuery("");
+    void navigate({ to: "/search", search: { q } });
+  };
 
   useEffect(() => {
     const controller = new AbortController();
@@ -43,8 +71,35 @@ export function SiteHeader() {
     return () => controller.abort();
   }, []);
   return (
-    <header className="sticky top-0 z-50 border-b border-primary-foreground/10 bg-gradient-to-r from-brand-header via-primary to-primary-glow shadow-[var(--shadow-header)] backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+    <>
+    <div className="hidden bg-brand-header md:block">
+      <div className="mx-auto flex h-12 max-w-6xl items-center justify-end gap-2.5 px-4 sm:px-6">
+        {socialLinks.map(({ href, label, Icon }) => (
+          <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="grid size-9 place-items-center rounded-full bg-primary-foreground/20 text-primary-foreground transition-colors hover:bg-primary-foreground hover:text-primary">
+            <Icon className="size-4" />
+          </a>
+        ))}
+        <form role="search" onSubmit={submitSearch} className="ml-3 flex h-12 items-stretch">
+          {searchOpen && (
+            <input
+              ref={searchInput}
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              onKeyDown={(event) => { if (event.key === "Escape") setSearchOpen(false); }}
+              placeholder="Search the website…"
+              aria-label="Search the website"
+              className="w-64 bg-card px-3 text-sm text-foreground outline-hidden placeholder:text-muted-foreground"
+            />
+          )}
+          <button type="submit" aria-label="Search" className="grid w-14 place-items-center bg-accent text-accent-foreground transition hover:brightness-110">
+            <Search className="size-5" strokeWidth={3} />
+          </button>
+        </form>
+      </div>
+    </div>
+    <header className="group/bar sticky top-0 z-50 border-b border-primary-foreground/10 bg-gradient-to-r from-brand-header via-primary to-primary-glow shadow-[var(--shadow-header)] transition-colors md:hover:bg-card md:hover:bg-none">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 md:h-20">
         <Link to="/" aria-label="Uyisenga Ni Imanzi homepage" onClick={() => { setOpen(false); window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior }); }} className="flex min-w-0 items-center gap-2 font-semibold tracking-tight text-primary-foreground sm:gap-3">
           <img src={logo} alt="Uyisenga Ni Imanzi logo" className="h-14 w-auto shrink-0 rounded-md bg-card p-1 sm:h-[60px]" />
         </Link>
@@ -63,7 +118,7 @@ export function SiteHeader() {
           </div>
 
           <div className="group relative">
-            <Button type="button" variant="ghost" onClick={() => setProgramsOpen((value) => !value)} aria-expanded={programsOpen} aria-controls="desktop-programs-menu" className={`flex h-auto items-center gap-1 ${linkBase}`}>
+            <Button type="button" variant="ghost" onClick={() => setProgramsOpen((value) => !value)} aria-expanded={programsOpen} aria-controls="desktop-programs-menu" className={`flex h-auto items-center gap-1 hover:bg-transparent ${linkBase}`}>
               WHAT WE DO <ChevronDown className="h-3.5 w-3.5" />
             </Button>
             <div id="desktop-programs-menu" className={`absolute left-0 top-full z-50 max-h-80 w-64 overflow-y-auto rounded-xl border border-border bg-popover p-1.5 shadow-lg transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 ${programsOpen ? "visible translate-y-0 opacity-100" : "invisible translate-y-1 opacity-0"}`}>
@@ -90,7 +145,7 @@ export function SiteHeader() {
           <Link to="/testimonials" className={linkBase} activeProps={{ className: linkActive }}>TESTIMONIALS</Link>
           <Link to="/contact" className={linkBase} activeProps={{ className: linkActive }}>UNM CLINIC</Link>
 
-          <Button asChild size="sm" variant="secondary" className="ml-1 h-8 px-3 text-xs font-semibold shadow-md">
+          <Button asChild size="sm" className="ml-2 h-10 rounded-none bg-accent px-5 text-xs text-accent-foreground shadow-md hover:bg-accent/90 lg:text-sm">
             <Link to="/donate">Donate</Link>
           </Button>
         </nav>
@@ -113,6 +168,10 @@ export function SiteHeader() {
         <div className="border-t border-primary-foreground/10 bg-brand-header md:hidden">
           <nav aria-label="Main menu" className="site-menu mx-auto max-w-6xl p-4 max-h-[calc(100vh-6rem)] overflow-y-auto">
             <div className="space-y-2">
+              <form role="search" onSubmit={(event) => { event.preventDefault(); const q = query.trim(); if (!q) return; setOpen(false); setQuery(""); void navigate({ to: "/search", search: { q } }); }} className="flex overflow-hidden rounded-xl bg-card">
+                <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search the website…" aria-label="Search the website" className="min-w-0 flex-1 bg-card px-3 py-3 text-sm text-foreground outline-hidden placeholder:text-muted-foreground" />
+                <button type="submit" aria-label="Search" className="grid w-12 place-items-center bg-accent text-accent-foreground"><Search className="size-5" /></button>
+              </form>
               <button
                 type="button"
                 onClick={() => setAboutOpen((v) => !v)}
@@ -175,5 +234,6 @@ export function SiteHeader() {
         </div>
       )}
     </header>
+    </>
   );
 }

@@ -18,6 +18,7 @@ import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as GetInvolvedRouteImport } from './routes/get-involved'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as ProgramsRouteImport } from './routes/programs'
+import { Route as SearchRouteImport } from './routes/search'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TestimonialsRouteImport } from './routes/testimonials'
 import { Route as AboutIndexRouteImport } from './routes/about.index'
@@ -94,6 +95,11 @@ const LoginRoute = LoginRouteImport.update({
 const ProgramsRoute = ProgramsRouteImport.update({
   id: '/programs',
   path: '/programs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -267,6 +273,7 @@ export interface FileRoutesByFullPath {
   '/get-involved': typeof GetInvolvedRoute
   '/login': typeof LoginRoute
   '/programs': typeof ProgramsRouteWithChildren
+  '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/testimonials': typeof TestimonialsRoute
   '/about/approach': typeof AboutApproachRoute
@@ -308,6 +315,7 @@ export interface FileRoutesByTo {
   '/gallery': typeof GalleryRoute
   '/get-involved': typeof GetInvolvedRoute
   '/login': typeof LoginRoute
+  '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/testimonials': typeof TestimonialsRoute
   '/about/approach': typeof AboutApproachRoute
@@ -350,6 +358,7 @@ export interface FileRoutesById {
   '/get-involved': typeof GetInvolvedRoute
   '/login': typeof LoginRoute
   '/programs': typeof ProgramsRouteWithChildren
+  '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/testimonials': typeof TestimonialsRoute
   '/about/approach': typeof AboutApproachRoute
@@ -395,6 +404,7 @@ export interface FileRouteTypes {
     | '/get-involved'
     | '/login'
     | '/programs'
+    | '/search'
     | '/sitemap.xml'
     | '/testimonials'
     | '/about/approach'
@@ -436,6 +446,7 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/get-involved'
     | '/login'
+    | '/search'
     | '/sitemap.xml'
     | '/testimonials'
     | '/about/approach'
@@ -477,6 +488,7 @@ export interface FileRouteTypes {
     | '/get-involved'
     | '/login'
     | '/programs'
+    | '/search'
     | '/sitemap.xml'
     | '/testimonials'
     | '/about/approach'
@@ -521,6 +533,7 @@ export interface RootRouteChildren {
   GetInvolvedRoute: typeof GetInvolvedRoute
   LoginRoute: typeof LoginRoute
   ProgramsRoute: typeof ProgramsRouteWithChildren
+  SearchRoute: typeof SearchRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TestimonialsRoute: typeof TestimonialsRoute
   ApiAuthRoute: typeof ApiAuthRoute
@@ -604,6 +617,13 @@ declare module '@tanstack/react-router' {
       path: '/programs'
       fullPath: '/programs'
       preLoaderRoute: typeof ProgramsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -928,6 +948,7 @@ const rootRouteChildren: RootRouteChildren = {
   GetInvolvedRoute: GetInvolvedRoute,
   LoginRoute: LoginRoute,
   ProgramsRoute: ProgramsRouteWithChildren,
+  SearchRoute: SearchRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TestimonialsRoute: TestimonialsRoute,
   ApiAuthRoute: ApiAuthRoute,

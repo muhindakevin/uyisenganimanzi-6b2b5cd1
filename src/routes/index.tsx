@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { SiteLayout } from "@/frontend/components/SiteLayout";
 import { PartnersMarquee } from "@/frontend/components/PartnersMarquee";
@@ -40,62 +40,6 @@ type HeroContent = {
   slides: string[];
 };
 
-type Stat = { value: string; label: string };
-
-function CountUp({ value }: { value: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const [display, setDisplay] = useState(value);
-
-  useEffect(() => {
-    const match = value.match(/^([\d,.\s]+)(.*)$/);
-    if (!match) { setDisplay(value); return; }
-    const target = parseFloat(match[1].replace(/[,\s]/g, ""));
-    const suffix = match[2] ?? "";
-    if (!Number.isFinite(target) || target <= 0) { setDisplay(value); return; }
-    const decimals = (match[1].split(".")[1] || "").length;
-    const format = (n: number) =>
-      (decimals > 0 ? n.toFixed(decimals) : String(Math.round(n)))
-        .replace(/\B(?=(\d{3})+(?!\d))/g, ",") + suffix;
-
-    const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setDisplay(value);
-      return;
-    }
-    let frame = 0;
-    let repeat: ReturnType<typeof setInterval> | undefined;
-    const animate = () => {
-      cancelAnimationFrame(frame);
-      const duration = 1600;
-      const t0 = performance.now();
-      const tick = (t: number) => {
-        const p = Math.min((t - t0) / duration, 1);
-        const eased = 1 - Math.pow(1 - p, 3);
-        setDisplay(format(target * eased));
-        if (p < 1) frame = requestAnimationFrame(tick);
-      };
-      frame = requestAnimationFrame(tick);
-    };
-    const observer = new IntersectionObserver((entries) => {
-      clearInterval(repeat);
-      cancelAnimationFrame(frame);
-      if (entries[0]?.isIntersecting) {
-        animate();
-        repeat = setInterval(animate, 6500);
-      } else {
-        setDisplay(value);
-      }
-    }, { threshold: 0.4 });
-    observer.observe(el);
-    return () => {
-      observer.disconnect();
-      clearInterval(repeat);
-      cancelAnimationFrame(frame);
-    };
-  }, [value]);
-
-  return <span ref={ref} aria-label={value}><span aria-hidden="true">{display}</span></span>;
-}
 type Program = { id: number; title: string; description: string; image?: string | null };
 
 const DEFAULT_HERO: HeroContent = {
@@ -111,7 +55,6 @@ const DEFAULT_HERO: HeroContent = {
 
 function Index() {
   const [hero, setHero] = useState<HeroContent>(DEFAULT_HERO);
-  const [stats, setStats] = useState<Stat[]>([]);
   const [programs, setPrograms] = useState<Program[]>([]);
   const [stories, setStories] = useState<Story[]>([]);
   const [active, setActive] = useState(0);
@@ -126,7 +69,6 @@ function Index() {
           const slides = Array.isArray(h.slides) ? (h.slides.filter(Boolean) as string[]) : [];
           setHero({ ...DEFAULT_HERO, ...h, slides });
         }
-        if (Array.isArray(data?.stats)) setStats(data.stats);
         if (data?.about) setAbout(data.about);
       })
       .catch(() => {});
@@ -184,19 +126,6 @@ function Index() {
               </div>
             </>
           )}
-        </section>
-      )}
-
-      {stats.length > 0 && (
-        <section className="border-y border-border bg-card">
-          <div className="mx-auto grid max-w-5xl grid-cols-2 gap-x-3 gap-y-4 px-4 py-5 font-impact sm:grid-cols-3 sm:px-6 md:grid-cols-5">
-            {stats.map((s, i) => (
-              <div key={i} className="min-w-0">
-                <p className="whitespace-nowrap text-3xl font-extrabold leading-tight tracking-normal text-primary tabular-nums"><CountUp value={s.value} /></p>
-                <p className="mt-1 text-sm font-medium leading-5 text-muted-foreground">{s.label}</p>
-              </div>
-            ))}
-          </div>
         </section>
       )}
 
