@@ -131,14 +131,31 @@ function Index() {
       )}
 
       {about.storyText ? (
-        <section className="mx-auto max-w-6xl px-4 pt-20 sm:px-6">
-          <div className="grid overflow-hidden rounded-[2rem] bg-primary text-primary-foreground md:grid-cols-2">
-            {about.storyImage ? <img src={about.storyImage} alt={about.storyTitle || "Who we are"} loading="lazy" className="h-72 w-full object-cover md:h-full" /> : null}
-            <div className="p-8 sm:p-12">
-              <p className="text-sm font-semibold uppercase tracking-[0.3em] text-primary-foreground/70">Who we are</p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{about.storyTitle}</h2>
-              <p className="mt-5 line-clamp-6 leading-7 text-primary-foreground/90">{about.storyText}</p>
-              <Button asChild size="lg" variant="secondary" className="mt-8"><Link to="/about">Read more</Link></Button>
+        <section aria-label="Who we are" className="relative isolate overflow-hidden bg-background py-16 sm:py-24">
+          <svg aria-hidden="true" viewBox="0 0 1000 650" className="pointer-events-none absolute inset-y-0 right-0 -z-10 h-full w-full max-w-5xl text-primary/7" fill="currentColor">
+            <path d="M170 25C460 90 760 340 900 600C650 530 330 295 170 25Z" />
+            <path d="M60 210C350 205 660 360 900 600C540 620 215 450 60 210Z" />
+            <path d="M80 430C405 390 720 480 900 600C575 720 255 645 80 430Z" />
+            <path d="M890 50C1010 225 1020 425 970 570C850 425 850 210 890 50Z" />
+          </svg>
+          <div className={`mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:gap-20 ${about.storyImage ? "md:grid-cols-[0.9fr_1.1fr]" : ""}`}>
+            {about.storyImage ? (
+              <div className="relative mx-auto w-full max-w-[460px] pb-10 pl-10 sm:pb-12 sm:pl-12">
+                <div className="relative aspect-square overflow-hidden rounded-full">
+                  <img src={about.storyImage} alt={about.storyTitle || "Who we are"} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                </div>
+                {stories.find((story) => story.image && story.image !== about.storyImage)?.image ? (
+                  <div className="absolute bottom-0 left-0 aspect-square w-[48%] overflow-hidden rounded-full border-[6px] border-background">
+                    <img src={stories.find((story) => story.image && story.image !== about.storyImage)?.image || ""} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
+            <div className="min-w-0">
+              <p className="story-eyebrow">Who We Are</p>
+              <h2 className="mt-8 text-3xl font-extrabold uppercase leading-tight text-primary sm:text-4xl lg:text-5xl">{about.storyTitle}</h2>
+              <p className="mt-6 line-clamp-6 text-base leading-7 text-foreground/90 sm:text-lg">{about.storyText}</p>
+              <Button asChild size="lg" variant="outline" className="mt-8 rounded-none border-primary bg-transparent px-7 font-bold text-primary hover:bg-primary hover:text-primary-foreground"><Link to="/about">Read More</Link></Button>
             </div>
           </div>
         </section>

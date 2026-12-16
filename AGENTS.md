@@ -5,6 +5,7 @@
 - News details load through a public server function with a non-persistent publishable database client using server runtime configuration (never browser VITE configuration) and TanStack Query, so published articles render in initial HTML without privileged access or a preview proxy dependency.- No global bearer-token function middleware in src/start.ts: admin auth is the app's own session, and a browser database client there breaks client-side server-function calls on the published site.
 
 - Homepage and program listing reuse ProgramCard so program previews remain consistent and use admin-managed content.
+- Homepage Who We Are uses the saved About story and photo, with an existing news cover as the secondary circle; never substitute reference-site content.
 - Use the shared program-heading style for homepage and program-listing titles so their reference typography and underline stay consistent.
 - The partner section uses the shared program-heading and a non-scrolling responsive logo grid, preserving the existing partner list so the reference design does not substitute other organizations.
 - Load the shared website font in the root head and define its families in global theme tokens so every page uses the same typography.
