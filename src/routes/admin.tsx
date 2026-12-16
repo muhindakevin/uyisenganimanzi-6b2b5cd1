@@ -11,6 +11,7 @@ import { Input } from "@/frontend/components/ui/input";
 import { Label } from "@/frontend/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/frontend/components/ui/tabs";
 import { Textarea } from "@/frontend/components/ui/textarea";
+import { normalizeImpactItems, type ImpactItem } from "@/lib/impact";
 
 export const Route = createFileRoute("/admin")({
   component: AdminGate,
@@ -252,6 +253,7 @@ function AdminDashboard() {
   const [pressRoom, setPressRoom] = useState<PressRoomItem[]>([]);
   const [messages, setMessages] = useState<ContactMessage[]>([]);
   const [stats, setStats] = useState<HeroStat[]>([]);
+  const [impactItems, setImpactItems] = useState<ImpactItem[]>([]);
   const [board, setBoard] = useState<Member[]>([]);
   const [subPrograms, setSubPrograms] = useState<SubProgram[]>([]);
   const [beneficiaries, setBeneficiaries] = useState<Beneficiary[]>([]);
@@ -303,6 +305,7 @@ function AdminDashboard() {
       });
       const statsIn = Array.isArray(siteContent.stats) ? (siteContent.stats as HeroStat[]) : [];
       setStats(statsIn);
+      setImpactItems(normalizeImpactItems(siteContent.impactItems));
       const boardIn = Array.isArray(siteContent.board) ? (siteContent.board as Member[]) : [];
       setBoard(boardIn);
       const donIn = (siteContent.donation as Partial<DonationContent>) || {};
@@ -542,6 +545,7 @@ function AdminDashboard() {
           <TabsTrigger value="programs">Programs</TabsTrigger>
           <TabsTrigger value="sub-programs">Sub-programs</TabsTrigger>
           <TabsTrigger value="prog-page">Programs Page</TabsTrigger>
+          <TabsTrigger value="impact">Impact</TabsTrigger>
           <TabsTrigger value="gallery">Gallery</TabsTrigger>
           <TabsTrigger value="press">Press Room</TabsTrigger>
           <TabsTrigger value="beneficiaries">Beneficiaries</TabsTrigger>
@@ -787,6 +791,17 @@ function AdminDashboard() {
           </Card>
         </TabsContent>
 
+        <TabsContent value="impact">
+          <Card>
+            <CardHeader>
+              <CardTitle>Our Impact numbers</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ImpactForm items={impactItems} programs={programs} saving={saving} onSave={(value) => { void saveContent({ impactItems: value }).then(() => setImpactItems(value)).catch(() => {}); }} />
+            </CardContent>
+          </Card>
+        </TabsContent>
+
         <TabsContent value="gallery">
           <ManagedList
             title="Gallery"
@@ -875,6 +890,45 @@ function AdminDashboard() {
         </TabsContent>
       </Tabs>
     </div>
+  );
+}
+
+function ImpactForm({ items, programs, saving, onSave }: { items: ImpactItem[]; programs: Program[]; saving: boolean; onSave: (items: ImpactItem[]) => void }) {
+  const [form, setForm] = useState<ImpactItem[]>(items);
+  useEffect(() => { setForm(items); }, [items]);
+  const update = (index: number, patch: Partial<ImpactItem>) => setForm(form.map((item, idx) => (idx === index ? { ...item, ...patch } : item)));
+
+  return (
+    <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); onSave(normalizeImpactItems(form).filter((item) => item.value !== "")); }}>
+      <p className="text-sm text-muted-foreground">Each number appears on the Our Impact page (WHAT WE DO menu) under the program you choose. Programs without a number are not shown.</p>
+      {programs.length === 0 ? <p className="text-sm text-muted-foreground">Add a program first in the Programs tab.</p> : null}
+      {form.map((item, i) => (
+        <div key={i} className="grid gap-3 rounded-md border border-border p-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]">
+          <div>
+            <Label htmlFor={`impact-program-${i}`}>Program</Label>
+            <select id={`impact-program-${i}`} className="mt-1 flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm" value={item.programId} onChange={(e) => update(i, { programId: Number(e.target.value) })}>
+              {programs.some((p) => p.id === item.programId) ? null : <option value={item.programId}>— Choose a program —</option>}
+              {programs.map((p) => (<option key={p.id} value={p.id}>{p.title}</option>))}
+            </select>
+          </div>
+          <div>
+            <Label htmlFor={`impact-value-${i}`}>Number</Label>
+            <Input id={`impact-value-${i}`} placeholder="e.g. 20,000+" value={item.value} onChange={(e) => update(i, { value: e.target.value })} />
+          </div>
+          <Button type="button" variant="destructive" size="sm" className="self-end" aria-label={`Remove number ${i + 1}`} onClick={() => setForm(form.filter((_, idx) => idx !== i))}>
+            <Trash2 className="h-4 w-4" />
+          </Button>
+          <div className="sm:col-span-3">
+            <Label htmlFor={`impact-description-${i}`}>Description</Label>
+            <Textarea id={`impact-description-${i}`} rows={2} placeholder="What this number means" value={item.description} onChange={(e) => update(i, { description: e.target.value })} />
+          </div>
+        </div>
+      ))}
+      <Button type="button" variant="outline" size="sm" disabled={programs.length === 0} onClick={() => setForm([...form, { programId: programs[0]?.id ?? 0, value: "", description: "" }])}>
+        <Plus className="mr-1 h-4 w-4" /> Add number
+      </Button>
+      <SubmitButton saving={saving} />
+    </form>
   );
 }
 
@@ -1437,21 +1491,8 @@ function AboutPageForm({ content, saving, onSave }: { content: AboutContent; sav
       </div>
 
       <div className="rounded-2xl border border-border bg-muted p-4">
-        <h3 className="text-lg font-semibold">Impact stats</h3>
-        <p className="text-sm text-muted-foreground">These values show on the impact page.</p>
-        <div className="space-y-3 mt-4">
-          {form.impactStats.map((stat, index) => (
-            <div key={index} className="grid gap-2 sm:grid-cols-[1fr_2fr]">
-              <Field label="Value" value={stat.value} onChange={(value) => setForm({ ...form, impactStats: updateArrayItem(form.impactStats, index, "value", value) })} />
-              <Field label="Label" value={stat.label} onChange={(value) => setForm({ ...form, impactStats: updateArrayItem(form.impactStats, index, "label", value) })} />
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="rounded-2xl border border-border bg-muted p-4">
         <h3 className="text-lg font-semibold">Impact recognition</h3>
-        <p className="text-sm text-muted-foreground">One sentence per line for the recognition list.</p>
+        <p className="text-sm text-muted-foreground">One sentence per line. This list shows at the bottom of the Our Impact page.</p>
         <TextareaField
           label="Recognition items"
           value={form.impactRecognition.join("\n")}

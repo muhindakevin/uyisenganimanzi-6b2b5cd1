@@ -18,7 +18,6 @@ const tabs: Tab[] = [
   { to: "/about", label: "Our Story", exact: true },
   { to: "/about/team", label: "Our Team" },
   { to: "/about/mission-vision", label: "Mission & Vision" },
-  { to: "/about/impact", label: "Our Impact" },
   { to: "/about/approach", label: "Our Approach" },
   { to: "/about/beneficiaries", label: "Our Beneficiaries" },
 ];

@@ -9,7 +9,6 @@ const aboutLinks = [
   { to: "/about", label: "Our Story" },
   { to: "/about/team", label: "Our Team" },
   { to: "/about/mission-vision", label: "Mission & Vision" },
-  { to: "/about/impact", label: "Our Impact" },
   { to: "/about/approach", label: "Our Approach" },
   { to: "/about/beneficiaries", label: "Our Beneficiaries" },
 ] as const;
@@ -136,6 +135,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
               {programs.map((program) => (
                 <Link key={program.id} to="/programs/$id" params={{ id: String(program.id) }} onClick={() => setProgramsOpen(false)} className="block rounded-md px-3 py-2 text-sm text-foreground hover:bg-secondary">{program.title}</Link>
               ))}
+              <Link to="/programs/impact" onClick={() => setProgramsOpen(false)} className="block rounded-md px-3 py-2 text-sm text-foreground hover:bg-secondary">Our Impact</Link>
             </div>
           </div>
 
@@ -209,6 +209,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
                   {programs.map((program) => (
                     <Link key={program.id} to="/programs/$id" params={{ id: String(program.id) }} onClick={() => { setOpen(false); setProgramsOpen(false); }} className="block rounded-lg px-3 py-2 hover:bg-primary-foreground/10">{program.title}</Link>
                   ))}
+                  <Link to="/programs/impact" onClick={() => { setOpen(false); setProgramsOpen(false); }} className="block rounded-lg px-3 py-2 hover:bg-primary-foreground/10">Our Impact</Link>
                 </div>
               )}
 

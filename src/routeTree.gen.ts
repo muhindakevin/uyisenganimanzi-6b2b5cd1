@@ -44,6 +44,7 @@ import { Route as PressRoomNewsRouteImport } from './routes/press-room/news'
 import { Route as PressRoomPublicationsRouteImport } from './routes/press-room/publications'
 import { Route as ProgramsIndexRouteImport } from './routes/programs.index'
 import { Route as ProgramsIdRouteImport } from './routes/programs.$id'
+import { Route as ProgramsImpactRouteImport } from './routes/programs.impact'
 import { Route as ApiTestimonialsUploadRouteImport } from './routes/api/testimonials.upload'
 import { Route as PressRoomNewsIndexRouteImport } from './routes/press-room/news.index'
 import { Route as PressRoomNewsIdRouteImport } from './routes/press-room/news.$id'
@@ -227,6 +228,11 @@ const ProgramsIdRoute = ProgramsIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => ProgramsRoute,
 } as any)
+const ProgramsImpactRoute = ProgramsImpactRouteImport.update({
+  id: '/impact',
+  path: '/impact',
+  getParentRoute: () => ProgramsRoute,
+} as any)
 const ApiTestimonialsUploadRoute = ApiTestimonialsUploadRouteImport.update({
   id: '/upload',
   path: '/upload',
@@ -297,6 +303,7 @@ export interface FileRoutesByFullPath {
   '/press-room/news': typeof PressRoomNewsRouteWithChildren
   '/press-room/publications': typeof PressRoomPublicationsRoute
   '/programs/$id': typeof ProgramsIdRouteWithChildren
+  '/programs/impact': typeof ProgramsImpactRoute
   '/about/': typeof AboutIndexRoute
   '/programs/': typeof ProgramsIndexRoute
   '/api/testimonials/upload': typeof ApiTestimonialsUploadRoute
@@ -337,6 +344,7 @@ export interface FileRoutesByTo {
   '/api/testimonials': typeof ApiTestimonialsRouteWithChildren
   '/press-room/jobs': typeof PressRoomJobsRoute
   '/press-room/publications': typeof PressRoomPublicationsRoute
+  '/programs/impact': typeof ProgramsImpactRoute
   '/about': typeof AboutIndexRoute
   '/programs': typeof ProgramsIndexRoute
   '/api/testimonials/upload': typeof ApiTestimonialsUploadRoute
@@ -382,6 +390,7 @@ export interface FileRoutesById {
   '/press-room/news': typeof PressRoomNewsRouteWithChildren
   '/press-room/publications': typeof PressRoomPublicationsRoute
   '/programs/$id': typeof ProgramsIdRouteWithChildren
+  '/programs/impact': typeof ProgramsImpactRoute
   '/about/': typeof AboutIndexRoute
   '/programs/': typeof ProgramsIndexRoute
   '/api/testimonials/upload': typeof ApiTestimonialsUploadRoute
@@ -428,6 +437,7 @@ export interface FileRouteTypes {
     | '/press-room/news'
     | '/press-room/publications'
     | '/programs/$id'
+    | '/programs/impact'
     | '/about/'
     | '/programs/'
     | '/api/testimonials/upload'
@@ -468,6 +478,7 @@ export interface FileRouteTypes {
     | '/api/testimonials'
     | '/press-room/jobs'
     | '/press-room/publications'
+    | '/programs/impact'
     | '/about'
     | '/programs'
     | '/api/testimonials/upload'
@@ -512,6 +523,7 @@ export interface FileRouteTypes {
     | '/press-room/news'
     | '/press-room/publications'
     | '/programs/$id'
+    | '/programs/impact'
     | '/about/'
     | '/programs/'
     | '/api/testimonials/upload'
@@ -801,6 +813,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProgramsIdRouteImport
       parentRoute: typeof ProgramsRoute
     }
+    '/programs/impact': {
+      id: '/programs/impact'
+      path: '/impact'
+      fullPath: '/programs/impact'
+      preLoaderRoute: typeof ProgramsImpactRouteImport
+      parentRoute: typeof ProgramsRoute
+    }
     '/api/testimonials/upload': {
       id: '/api/testimonials/upload'
       path: '/upload'
@@ -889,11 +908,13 @@ const ProgramsIdRouteWithChildren = ProgramsIdRoute._addFileChildren(
 
 interface ProgramsRouteChildren {
   ProgramsIdRoute: typeof ProgramsIdRouteWithChildren
+  ProgramsImpactRoute: typeof ProgramsImpactRoute
   ProgramsIndexRoute: typeof ProgramsIndexRoute
 }
 
 const ProgramsRouteChildren: ProgramsRouteChildren = {
   ProgramsIdRoute: ProgramsIdRouteWithChildren,
+  ProgramsImpactRoute: ProgramsImpactRoute,
   ProgramsIndexRoute: ProgramsIndexRoute,
 }
 

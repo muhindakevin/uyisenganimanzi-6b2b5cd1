@@ -73,6 +73,7 @@
   --color-hero-shade: var(--hero-shade);
   --color-whatsapp: var(--whatsapp);
   --color-footer-foreground: var(--footer-foreground);
+  --color-impact-icon: var(--impact-icon);
 }
 
 :root {
@@ -94,6 +95,7 @@
   --hero-shade: oklch(0 0 0);
   --whatsapp: oklch(0.72 0.19 145);
   --footer-foreground: oklch(0.99 0.005 250);
+  --impact-icon: oklch(0.84 0.09 240);
   --primary: var(--brand-blue);
   --primary-foreground: oklch(0.99 0.005 250);
   --primary-glow: var(--brand-blue-light);

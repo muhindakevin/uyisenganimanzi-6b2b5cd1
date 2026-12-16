@@ -12,3 +12,4 @@
 - Team photo URLs include the saved updated_at revision; team lists bypass caching and the visible team page refreshes staff and board every five seconds so edits replace stale content without recreating records.
 - News story body photos use the shared parser and serializer in src/lib/story-body.ts; the visual admin editor and public story renderer must both use them so uploaded photos never appear as raw markup.
 - Site search is a /search page with the query in the URL; it filters the existing public list endpoints with the shared matcher in src/lib/search.ts, so no extra privileged read path is needed.
+- Impact numbers live in the site content key `impactItems` (program id, number, description) and are grouped per program by src/lib/impact.ts, so the admin form and the /programs/impact page share one rule; /about/impact permanently redirects there.
