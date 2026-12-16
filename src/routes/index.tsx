@@ -58,7 +58,7 @@ function Index() {
   const [programs, setPrograms] = useState<Program[]>([]);
   const [stories, setStories] = useState<Story[]>([]);
   const [active, setActive] = useState(0);
-  const [about, setAbout] = useState<{ storyTitle?: string; storyText?: string; storyImage?: string }>({});
+  const [about, setAbout] = useState<{ storyTitle?: string; storyText?: string; storyImage?: string; storySecondaryImage?: string }>({});
 
   useEffect(() => {
     fetch("/api/content", { cache: "no-store" })
@@ -92,6 +92,8 @@ function Index() {
     const id = setInterval(() => setActive((i) => (i + 1) % stories.length), 6000);
     return () => clearInterval(id);
   }, [stories.length]);
+
+  const secondaryAboutImage = about.storySecondaryImage || stories.find((story) => story.image && story.image !== about.storyImage)?.image || "";
 
   return (
     <SiteLayout overlayHeader={stories.length > 0}>
@@ -144,9 +146,9 @@ function Index() {
                 <div className="relative aspect-square overflow-hidden rounded-full">
                   <img src={about.storyImage} alt={about.storyTitle || "Who we are"} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
                 </div>
-                {stories.find((story) => story.image && story.image !== about.storyImage)?.image ? (
+                {secondaryAboutImage ? (
                   <div className="absolute bottom-0 left-0 aspect-square w-[48%] overflow-hidden rounded-full border-[6px] border-background">
-                    <img src={stories.find((story) => story.image && story.image !== about.storyImage)?.image || ""} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                    <img src={secondaryAboutImage} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
                   </div>
                 ) : null}
               </div>

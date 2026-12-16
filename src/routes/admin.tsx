@@ -178,6 +178,7 @@ type AboutContent = {
   storyTitle: string;
   storyText: string;
   storyImage: string;
+  storySecondaryImage: string;
   impactStats: Array<{ value: string; label: string }>;
   impactRecognition: string[];
   beneficiaries: Array<{ title: string; description: string }>;
@@ -189,6 +190,7 @@ const DEFAULT_ABOUT_CONTENT: AboutContent = {
   storyText:
     "Uyisenga Ni Imanzi (UNM) was founded in 2002, with a mission to provide orphans from the genocide and HIV/AIDS with social services, education and income-generating opportunities. UNM was established to implement child- and youth-focused programs that address their special needs.\n\nAfter two years of concerted efforts, it became clear that these children were too traumatized to fully participate in or benefit from the programs offered. With the addition of psychosocial and health services in 2004, UNM expanded and strengthened its activities greatly—especially in Kigali City and the Southern and Eastern Provinces.\n\nIn recognition of the needs of orphans in Rwanda, the Ministerial Decree granting legal entity to the Association Uyisenga Ni Imanzi is N° 70/11 of 10th August 2005, published in October 2005. Several awards have crowned UNM's activities, mainly in the fight against HIV/AIDS among youth, the care of children, and the promotion of children's rights.\n\nUNM is an active member of local and international umbrellas: Ibuka, Rwanda NGO Forum on AIDS and Health Promotion, the International Rehabilitation Council for Torture Victims, and Family for Every Child.",
   storyImage: "",
+  storySecondaryImage: "",
   impactStats: [
     { value: "20,000+", label: "Children & youth supported" },
     { value: "20+", label: "Years of service" },
@@ -1343,6 +1345,62 @@ function ContentForm({ content, saving, onSave }: { content: Content; saving: bo
 }
 
 
+function AboutPhotoField({
+  id,
+  label,
+  description,
+  value,
+  onChange,
+}: {
+  id: string;
+  label: string;
+  description: string;
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  const [uploading, setUploading] = useState(false);
+
+  async function handleFileChange(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    try {
+      onChange(await readImageAsDataUrl(file));
+    } catch {
+      toast.error("Unable to read this photo. Please try another one.");
+    } finally {
+      setUploading(false);
+      event.target.value = "";
+    }
+  }
+
+  return (
+    <div className="space-y-3 rounded-lg border border-border bg-background p-4">
+      <div className="space-y-2">
+        <Label htmlFor={`${id}-file`}>{label}</Label>
+        <p className="text-sm text-muted-foreground">{description}</p>
+        <Input id={`${id}-file`} type="file" accept="image/*" disabled={uploading} onChange={handleFileChange} />
+        {uploading ? <p className="text-sm text-muted-foreground">Preparing photo…</p> : null}
+      </div>
+      <div className="space-y-2">
+        <Label htmlFor={`${id}-url`}>{label} URL</Label>
+        <Input
+          id={`${id}-url`}
+          value={value.startsWith("data:image/") ? "" : value}
+          onChange={(event) => onChange(event.target.value)}
+          placeholder={value.startsWith("data:image/") ? "Uploaded photo selected below" : "https://…"}
+        />
+      </div>
+      {value ? (
+        <div className="space-y-3">
+          <img src={value} alt={`${label} preview`} className="aspect-[3/2] w-full rounded-md object-cover" />
+          <Button type="button" variant="outline" size="sm" onClick={() => onChange("")}>Clear photo</Button>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 function AboutPageForm({ content, saving, onSave }: { content: AboutContent; saving: boolean; onSave: (content: AboutContent) => void }) {
   const [form, setForm] = useState<AboutContent>(content);
 
@@ -1357,25 +1415,26 @@ function AboutPageForm({ content, saving, onSave }: { content: AboutContent; sav
     <form className="space-y-6" onSubmit={(event) => { event.preventDefault(); onSave(form); }}>
       <Field label="Story title" value={form.storyTitle} onChange={(value) => setForm({ ...form, storyTitle: value })} />
       <TextareaField label="Story text" value={form.storyText} onChange={(value) => setForm({ ...form, storyText: value })} />
-      <div className="space-y-2">
-        <label className="text-sm font-medium">Story photo</label>
-        <Input
-          type="file"
-          accept="image/*"
-          onChange={(e) => {
-            const file = e.target.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => setForm({ ...form, storyImage: String(reader.result || "") });
-            reader.readAsDataURL(file);
-          }}
+      <div className="space-y-4 rounded-2xl border border-border bg-muted p-4">
+        <div>
+          <h3 className="text-lg font-semibold">Homepage Who We Are photos</h3>
+          <p className="text-sm text-muted-foreground">Choose the photos shown in the two overlapping circles on the homepage.</p>
+        </div>
+        <AboutPhotoField
+          id="about-story"
+          label="Large circle / Our Story photo"
+          description="This photo fills the large homepage circle and also appears on the Our Story page."
+          value={form.storyImage}
+          onChange={(storyImage) => setForm({ ...form, storyImage })}
         />
-        <Field label="Or paste an image URL" value={form.storyImage} onChange={(value) => setForm({ ...form, storyImage: value })} />
-        {form.storyImage ? (
-          <img src={form.storyImage} alt="Story preview" className="mt-2 h-32 w-full rounded-md object-cover" />
-        ) : null}
+        <AboutPhotoField
+          id="about-story-secondary"
+          label="Homepage small circle photo"
+          description="This photo fills the smaller overlapping circle. Leave it blank to use a recent news photo."
+          value={form.storySecondaryImage}
+          onChange={(storySecondaryImage) => setForm({ ...form, storySecondaryImage })}
+        />
       </div>
-
 
       <div className="rounded-2xl border border-border bg-muted p-4">
         <h3 className="text-lg font-semibold">Impact stats</h3>
