@@ -1,3 +1,4 @@
 - [x] Give news links readable titles and story-specific sharing previews; preserve old links.
 - [x] Display complete homepage photos and verify story navigation.
 - [x] Update menu names and global font, restyle program cards, rename Health Program, and verify navigation.
+- [x] Verify Impact menu navigation, program sections, mobile layout, and admin save controls (simulated saves; no real content changed).

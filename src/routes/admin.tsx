@@ -439,6 +439,9 @@ function AdminDashboard() {
         body: JSON.stringify(updates),
       });
       setProgramsPage((data.content.programsPage as ProgramsPageContent) || programsPage);
+      if (Array.isArray(data.content.impactItems)) {
+        setImpactItems(normalizeImpactItems(data.content.impactItems));
+      }
       if (data.content.hero) {
         const h = data.content.hero as Partial<HeroContent>;
         setHero({
@@ -797,7 +800,7 @@ function AdminDashboard() {
               <CardTitle>Our Impact numbers</CardTitle>
             </CardHeader>
             <CardContent>
-              <ImpactForm items={impactItems} programs={programs} saving={saving} onSave={(value) => { void saveContent({ impactItems: value }).then(() => setImpactItems(value)).catch(() => {}); }} />
+              <ImpactForm items={impactItems} programs={programs} saving={saving} onSave={(value) => { void saveContent({ impactItems: value }).catch(() => {}); }} />
             </CardContent>
           </Card>
         </TabsContent>
