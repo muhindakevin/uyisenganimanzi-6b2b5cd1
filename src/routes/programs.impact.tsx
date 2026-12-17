@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Award, BookOpen, GraduationCap, HandHeart, HeartPulse, Home, Sprout, TrendingUp, Users, type LucideIcon } from "lucide-react";
 import { SiteLayout } from "@/frontend/components/SiteLayout";
+import { PageBanner } from "@/frontend/components/PageBanner";
 import { groupImpactByProgram, normalizeImpactItems, type ImpactItem, type ImpactProgram } from "@/lib/impact";
 
 export const Route = createFileRoute("/programs/impact")({
@@ -44,13 +45,8 @@ function OurImpact() {
   const sections = groupImpactByProgram(programs, items);
 
   return (
-    <SiteLayout>
-      <section className="bg-linear-to-r from-brand-header via-primary to-primary-glow py-16 text-primary-foreground sm:py-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <h1 className="story-eyebrow text-primary-foreground! after:bg-primary-foreground! text-4xl! sm:text-5xl!">Our Impact</h1>
-          <p className="mt-8 max-w-2xl text-lg leading-8 text-primary-foreground/90">The results of our work in numbers, program by program.</p>
-        </div>
-      </section>
+    <SiteLayout overlayHeader>
+      <PageBanner page="programs" title="Our Impact" />
 
       {sections.length > 1 ? (
         <nav aria-label="Impact by program" className="site-menu sticky top-16 z-30 bg-brand-header md:top-20">

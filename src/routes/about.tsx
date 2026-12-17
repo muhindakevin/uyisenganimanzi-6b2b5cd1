@@ -1,5 +1,6 @@
 import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
 import { SiteLayout } from "@/frontend/components/SiteLayout";
+import { PageBanner } from "@/frontend/components/PageBanner";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -24,13 +25,14 @@ const tabs: Tab[] = [
 
 function AboutLayout() {
   return (
-    <SiteLayout>
+    <SiteLayout overlayHeader>
+      <PageBanner page="about" title="Who We Are" />
       <div className="border-b border-border/60 bg-secondary/40">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <p className="pt-10 text-sm font-medium uppercase tracking-wider text-primary">About us</p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+          <h2 className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
             Get to know Uyisenga Ni Imanzi
-          </h1>
+          </h2>
           <nav className="mt-6 flex gap-1 overflow-x-auto pb-3">
             {tabs.map((t) => (
               <Link

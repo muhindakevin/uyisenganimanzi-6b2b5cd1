@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { SiteLayout } from "@/frontend/components/SiteLayout";
+import { PageBanner } from "@/frontend/components/PageBanner";
 import { ProgramCard } from "@/frontend/components/ProgramCard";
 
 export const Route = createFileRoute("/programs/")({
@@ -55,11 +56,12 @@ function Programs() {
   }, []);
 
   return (
-    <SiteLayout>
+    <SiteLayout overlayHeader>
+      <PageBanner page="programs" title="What We Do" />
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-sm font-semibold uppercase text-primary">{pageContent.label}</p>
-          <h1 className="program-heading mt-4">{pageContent.heading || "What We Do"}</h1>
+          <h2 className="program-heading mt-4">{pageContent.heading || "Our Programs"}</h2>
           {pageContent.description1 ? <p className="mt-6 text-lg leading-8 text-muted-foreground">{pageContent.description1}</p> : null}
           {pageContent.description2 ? <p className="mt-4 text-lg leading-8 text-muted-foreground">{pageContent.description2}</p> : null}
         </div>

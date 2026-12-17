@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/frontend/components/SiteLayout";
+import { PageBanner } from "@/frontend/components/PageBanner";
 import { TestimonialVideos } from "@/frontend/components/TestimonialVideos";
 
 export const Route = createFileRoute("/testimonials")({
@@ -14,8 +15,9 @@ export const Route = createFileRoute("/testimonials")({
     ],
   }),
   component: () => (
-    <SiteLayout>
-      <TestimonialVideos />
+    <SiteLayout overlayHeader>
+      <PageBanner page="testimonials" title="Testimonials" />
+      <TestimonialVideos heading={false} />
     </SiteLayout>
   ),
 });

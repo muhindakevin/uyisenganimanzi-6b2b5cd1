@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type React from "react";
 import { SiteLayout } from "@/frontend/components/SiteLayout";
+import { PageBanner } from "@/frontend/components/PageBanner";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Button } from "@/frontend/components/ui/button";
@@ -72,14 +73,15 @@ function Contact() {
   }
 
   return (
-    <SiteLayout>
+    <SiteLayout overlayHeader>
+      <PageBanner page="clinic" title="UNM Clinic" />
       <section className="relative overflow-hidden border-b border-border bg-[var(--gradient-hero)]">
         <div className="absolute inset-0 -z-10 opacity-60" style={{ background: "radial-gradient(60% 60% at 50% 0%, color-mix(in oklab, var(--primary) 18%, transparent), transparent)" }} />
         <div className="mx-auto max-w-5xl px-4 py-20 text-center sm:px-6 md:py-28">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Contact Us</p>
-          <h1 className="mt-4 text-4xl font-semibold tracking-tight text-foreground sm:text-6xl">
+          <h2 className="mt-4 text-4xl font-semibold tracking-tight text-foreground sm:text-6xl">
             Let's build hope, together.
-          </h1>
+          </h2>
           <p className="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground">
             Reach out to partner, volunteer, or simply learn more about Uyisenga Ni Imanzi's work in Rwanda.
           </p>

@@ -254,6 +254,7 @@ function AdminDashboard() {
   const [messages, setMessages] = useState<ContactMessage[]>([]);
   const [stats, setStats] = useState<HeroStat[]>([]);
   const [impactItems, setImpactItems] = useState<ImpactItem[]>([]);
+  const [pageBanners, setPageBanners] = useState<PageBanners>(EMPTY_PAGE_BANNERS);
   const [board, setBoard] = useState<Member[]>([]);
   const [subPrograms, setSubPrograms] = useState<SubProgram[]>([]);
   const [beneficiaries, setBeneficiaries] = useState<Beneficiary[]>([]);
@@ -306,6 +307,7 @@ function AdminDashboard() {
       const statsIn = Array.isArray(siteContent.stats) ? (siteContent.stats as HeroStat[]) : [];
       setStats(statsIn);
       setImpactItems(normalizeImpactItems(siteContent.impactItems));
+      setPageBanners(normalizePageBanners(siteContent.pageBanners));
       const boardIn = Array.isArray(siteContent.board) ? (siteContent.board as Member[]) : [];
       setBoard(boardIn);
       const donIn = (siteContent.donation as Partial<DonationContent>) || {};
@@ -442,6 +444,7 @@ function AdminDashboard() {
       if (Array.isArray(data.content.impactItems)) {
         setImpactItems(normalizeImpactItems(data.content.impactItems));
       }
+      if (data.content.pageBanners) setPageBanners(normalizePageBanners(data.content.pageBanners));
       if (data.content.hero) {
         const h = data.content.hero as Partial<HeroContent>;
         setHero({
@@ -557,6 +560,7 @@ function AdminDashboard() {
           <TabsTrigger value="messages">Messages</TabsTrigger>
           <TabsTrigger value="content">Content</TabsTrigger>
           <TabsTrigger value="about">About Pages</TabsTrigger>
+          <TabsTrigger value="page-photos">Page Photos</TabsTrigger>
         </TabsList>
 
         <TabsContent value="hero">
@@ -888,6 +892,17 @@ function AdminDashboard() {
             </CardHeader>
             <CardContent>
               <AboutPageForm content={aboutContent} saving={saving} onSave={(value) => saveContent({ about: value })} />
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="page-photos">
+          <Card>
+            <CardHeader>
+              <CardTitle>Top photos of pages</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <PageBannersForm banners={pageBanners} saving={saving} onSave={(value) => { void saveContent({ pageBanners: value }).catch(() => {}); }} />
             </CardContent>
           </Card>
         </TabsContent>
@@ -1402,18 +1417,63 @@ function ContentForm({ content, saving, onSave }: { content: Content; saving: bo
 }
 
 
+type PageBanners = { about: string; programs: string; testimonials: string; clinic: string };
+const EMPTY_PAGE_BANNERS: PageBanners = { about: "", programs: "", testimonials: "", clinic: "" };
+const PAGE_BANNER_FIELDS: { key: keyof PageBanners; label: string; description: string }[] = [
+  { key: "about", label: "WHO WE ARE photo", description: "Shown at the top of Our Story, Our Team, Mission & Vision, Our Approach and Our Beneficiaries." },
+  { key: "programs", label: "WHAT WE DO photo", description: "Shown at the top of the programs page and Our Impact." },
+  { key: "testimonials", label: "TESTIMONIALS photo", description: "Shown at the top of the Testimonials page." },
+  { key: "clinic", label: "UNM CLINIC photo", description: "Shown at the top of the UNM Clinic page." },
+];
+
+function normalizePageBanners(value: unknown): PageBanners {
+  const input = (value && typeof value === "object" ? value : {}) as Record<string, unknown>;
+  const read = (key: keyof PageBanners) => (typeof input[key] === "string" ? (input[key] as string) : "");
+  return { about: read("about"), programs: read("programs"), testimonials: read("testimonials"), clinic: read("clinic") };
+}
+
+function PageBannersForm({ banners, saving, onSave }: { banners: PageBanners; saving: boolean; onSave: (banners: PageBanners) => void }) {
+  const [form, setForm] = useState<PageBanners>(banners);
+
+  useEffect(() => {
+    setForm(banners);
+  }, [banners]);
+
+  return (
+    <form className="space-y-4" onSubmit={(event) => { event.preventDefault(); onSave(form); }}>
+      <p className="text-sm text-muted-foreground">Choose the wide photo shown at the top of each page. Landscape photos look best. A page without a photo shows a plain blue top.</p>
+      <div className="grid gap-4 md:grid-cols-2">
+        {PAGE_BANNER_FIELDS.map((field) => (
+          <AboutPhotoField
+            key={field.key}
+            id={`page-banner-${field.key}`}
+            label={field.label}
+            description={field.description}
+            value={form[field.key]}
+            maxSize={1920}
+            onChange={(value) => setForm((current) => ({ ...current, [field.key]: value }))}
+          />
+        ))}
+      </div>
+      <Button type="submit" disabled={saving}>{saving ? "Saving…" : "Save page photos"}</Button>
+    </form>
+  );
+}
+
 function AboutPhotoField({
   id,
   label,
   description,
   value,
   onChange,
+  maxSize,
 }: {
   id: string;
   label: string;
   description: string;
   value: string;
   onChange: (value: string) => void;
+  maxSize?: number;
 }) {
   const [uploading, setUploading] = useState(false);
 
@@ -1422,7 +1482,7 @@ function AboutPhotoField({
     if (!file) return;
     setUploading(true);
     try {
-      onChange(await readImageAsDataUrl(file));
+      onChange(await readImageAsDataUrl(file, maxSize));
     } catch {
       toast.error("Unable to read this photo. Please try another one.");
     } finally {

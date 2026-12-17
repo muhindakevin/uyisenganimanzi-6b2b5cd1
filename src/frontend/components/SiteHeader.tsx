@@ -127,10 +127,10 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
           </div>
 
           <div className="group relative">
-            <Button type="button" variant="ghost" onClick={() => setProgramsOpen((value) => !value)} aria-expanded={programsOpen} aria-controls="desktop-programs-menu" className={`flex h-auto items-center gap-1 hover:bg-transparent ${linkBase}`}>
+            <Link to="/programs" className={`flex items-center gap-1 ${linkBase}`} activeProps={{ className: `flex items-center gap-1 ${linkActive}` }}>
               WHAT WE DO <ChevronDown className="h-3.5 w-3.5" />
-            </Button>
-            <div id="desktop-programs-menu" className={`absolute left-0 top-full z-50 max-h-80 w-64 overflow-y-auto rounded-xl border border-border bg-popover p-1.5 shadow-lg transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 ${programsOpen ? "visible translate-y-0 opacity-100" : "invisible translate-y-1 opacity-0"}`}>
+            </Link>
+            <div id="desktop-programs-menu" className="invisible absolute left-0 top-full z-50 max-h-80 w-64 translate-y-1 overflow-y-auto rounded-xl border border-border bg-popover p-1.5 opacity-0 shadow-lg transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
               <Link to="/programs" onClick={() => setProgramsOpen(false)} className="block rounded-md px-3 py-2 text-sm text-foreground hover:bg-secondary">All Programs</Link>
               {programs.map((program) => (
                 <Link key={program.id} to="/programs/$id" params={{ id: String(program.id) }} onClick={() => setProgramsOpen(false)} className="block rounded-md px-3 py-2 text-sm text-foreground hover:bg-secondary">{program.title}</Link>
@@ -200,9 +200,12 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
                 </div>
               </div>
 
-              <Button type="button" variant="ghost" onClick={() => setProgramsOpen((value) => !value)} aria-expanded={programsOpen} aria-controls="mobile-programs-menu" className="flex h-auto w-full items-center justify-between rounded-xl bg-primary-foreground/10 px-3 py-3 text-left text-sm font-semibold text-primary-foreground hover:bg-primary-foreground/15 hover:text-primary-foreground">
-                WHAT WE DO <ChevronDown className={`h-4 w-4 transition-transform ${programsOpen ? "rotate-180" : ""}`} />
-              </Button>
+              <div className="grid grid-cols-[minmax(0,1fr)_auto] overflow-hidden rounded-xl bg-primary-foreground/10 text-sm font-semibold text-primary-foreground">
+                <Link to="/programs" onClick={() => { setOpen(false); setProgramsOpen(false); }} className="px-3 py-3 transition hover:bg-primary-foreground/15">WHAT WE DO</Link>
+                <button type="button" onClick={() => setProgramsOpen((value) => !value)} aria-expanded={programsOpen} aria-controls="mobile-programs-menu" aria-label="Show programs list" className="px-4 transition hover:bg-primary-foreground/15">
+                  <ChevronDown className={`h-4 w-4 transition-transform ${programsOpen ? "rotate-180" : ""}`} />
+                </button>
+              </div>
               {programsOpen && (
                 <div id="mobile-programs-menu" className="max-h-80 space-y-1 overflow-y-auto rounded-xl border border-primary-foreground/10 bg-primary-foreground/5 p-2 text-sm text-primary-foreground">
                   <Link to="/programs" onClick={() => { setOpen(false); setProgramsOpen(false); }} className="block rounded-lg px-3 py-2 hover:bg-primary-foreground/10">All Programs</Link>
