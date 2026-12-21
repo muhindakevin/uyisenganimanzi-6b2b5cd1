@@ -23,7 +23,10 @@ export function PageBanner({ page, title }: { page: BannerPage; title: string })
       {image ? <div className="pointer-events-none absolute inset-0 bg-hero-shade/45" /> : null}
       <div className="pointer-events-none absolute inset-x-0 top-0 hidden h-48 bg-linear-to-b from-hero-shade/70 to-transparent md:block" />
       <div className="relative mx-auto flex h-full max-w-6xl flex-col justify-end px-4 pb-10 sm:px-6 md:pb-20">
-        <h1 className="w-fit bg-primary px-3 py-1 text-3xl font-extrabold text-primary-foreground sm:text-5xl">{title}</h1>
+        <h1 className="relative w-fit pb-3 text-3xl font-extrabold text-primary-foreground sm:text-5xl">
+          {title}
+          <span aria-hidden="true" className="absolute bottom-0 left-0 h-0.5 w-28 -rotate-6 bg-primary-glow" />
+        </h1>
       </div>
     </section>
   );
