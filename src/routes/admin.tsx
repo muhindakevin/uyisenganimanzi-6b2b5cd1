@@ -549,7 +549,7 @@ function AdminDashboard() {
           <TabsTrigger value="team">Staff</TabsTrigger>
           <TabsTrigger value="board">Board</TabsTrigger>
           <TabsTrigger value="programs">Programs</TabsTrigger>
-          <TabsTrigger value="sub-programs">Sub-programs</TabsTrigger>
+          <TabsTrigger value="sub-programs">Projects</TabsTrigger>
           <TabsTrigger value="prog-page">Programs Page</TabsTrigger>
           <TabsTrigger value="impact">Impact</TabsTrigger>
           <TabsTrigger value="gallery">Gallery</TabsTrigger>
@@ -681,8 +681,8 @@ function AdminDashboard() {
 
         <TabsContent value="sub-programs">
           <ManagedList
-            title="Sub-programs & Projects"
-            empty="No sub-programs yet. Add one under an existing program."
+            title="Projects"
+            empty="No projects yet. Add one under an existing program."
             items={subPrograms}
             renderItem={(sub) => (
               <>
@@ -692,7 +692,7 @@ function AdminDashboard() {
                 </p>
               </>
             )}
-            formTitle={(sub) => (sub ? "Edit Sub-program" : "Add Sub-program")}
+            formTitle={(sub) => (sub ? "Edit Project" : "Add Project")}
             renderForm={(sub, close) => (
               <SubProgramForm
                 sub={sub}

@@ -7,10 +7,10 @@ import { Button } from "@/frontend/components/ui/button";
 export const Route = createFileRoute("/programs/$id/sub/$subId")({
   head: () => ({
     meta: [
-      { title: "Sub-Program — Uyisenga Ni Imanzi" },
-      { name: "description", content: "Full sub-program details from Uyisenga Ni Imanzi." },
-      { property: "og:title", content: "Sub-Program — Uyisenga Ni Imanzi" },
-      { property: "og:description", content: "Full sub-program details from Uyisenga Ni Imanzi." },
+      { title: "Project — Uyisenga Ni Imanzi" },
+      { name: "description", content: "Full project details from Uyisenga Ni Imanzi." },
+      { property: "og:title", content: "Project — Uyisenga Ni Imanzi" },
+      { property: "og:description", content: "Full project details from Uyisenga Ni Imanzi." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -52,7 +52,7 @@ function SubProgramDetail() {
     return (
       <SiteLayout>
         <div className="mx-auto max-w-3xl px-4 py-24 text-center">
-          <p className="text-muted-foreground">Sub-program not found.</p>
+          <p className="text-muted-foreground">Project not found.</p>
           <Button asChild className="mt-6"><Link to="/programs/$id" params={{ id }}>Back to program</Link></Button>
         </div>
       </SiteLayout>
@@ -64,8 +64,8 @@ function SubProgramDetail() {
   return (
     <SiteLayout>
       {cover ? (
-        <div className="relative w-full overflow-hidden bg-slate-900">
-          <img src={cover} alt={sub.title} className="mx-auto max-h-[60vh] w-full object-contain" />
+        <div className="relative h-[42vh] min-h-[300px] w-full overflow-hidden bg-muted">
+          <img src={cover} alt={sub.title} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
         </div>
       ) : null}
 
@@ -73,7 +73,7 @@ function SubProgramDetail() {
         <Button asChild variant="ghost" size="sm" className="mb-6 -ml-2">
           <Link to="/programs/$id" params={{ id }}><ArrowLeft className="mr-2 h-4 w-4" />Back to program</Link>
         </Button>
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Sub-program</p>
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Project</p>
         <h1 className="mt-3 text-3xl font-bold leading-tight text-foreground sm:text-4xl md:text-5xl">{sub.title}</h1>
         {sub.description ? (
           <p className="mt-6 text-lg italic leading-8 text-foreground/80">{sub.description}</p>

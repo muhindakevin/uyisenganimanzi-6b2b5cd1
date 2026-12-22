@@ -8,9 +8,9 @@ export const Route = createFileRoute("/programs/$id/")({
   head: () => ({
     meta: [
       { title: "Program Details — Uyisenga Ni Imanzi" },
-      { name: "description", content: "Read full program information and related sub-programs managed by the admin team." },
+      { name: "description", content: "Read full program information and related projects managed by the admin team." },
       { property: "og:title", content: "Program Details — Uyisenga Ni Imanzi" },
-      { property: "og:description", content: "Full program descriptions and sub-program information from Uyisenga Ni Imanzi." },
+      { property: "og:description", content: "Full program descriptions and project information from Uyisenga Ni Imanzi." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -93,7 +93,7 @@ function ProgramDetail() {
 
       {cover ? (
         <div className="relative h-[42vh] min-h-[300px] w-full overflow-hidden">
-          <img src={cover} alt={program.title} className="absolute inset-0 h-full w-full object-cover" />
+          <img src={cover} alt={program.title} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/30 to-black/70" />
           <div className="relative z-10 mx-auto flex h-full max-w-4xl flex-col justify-end px-4 pb-10 text-white sm:px-6">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary-foreground/80">Program</p>
@@ -129,11 +129,11 @@ function ProgramDetail() {
       </section>
 
       <section className="mx-auto max-w-4xl px-4 pb-20 sm:px-6">
-        <h2 className="text-2xl font-semibold text-foreground">Sub-programs &amp; Projects</h2>
+        <h2 className="text-2xl font-semibold text-foreground">Projects</h2>
         <p className="mt-2 text-sm text-muted-foreground">Cards below belong to this program only.</p>
         {subs.length === 0 ? (
           <p className="mt-8 rounded-lg border border-border bg-card p-5 text-sm text-muted-foreground">
-            No sub-programs have been added for this program yet.
+            No projects have been added for this program yet.
           </p>
         ) : (
           <div className="mt-8 grid gap-6 sm:grid-cols-2">
